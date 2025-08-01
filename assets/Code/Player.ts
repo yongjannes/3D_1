@@ -23,6 +23,8 @@ export class Player extends Component {
     Player_Move = { a: false, d: false };//控制移动
     // Player_Collider: Collider = null;//赛车自身节点碰撞组件
 
+    Move = true//移动开关
+
 
     protected onLoad(): void {
         input.on(Input.EventType.KEY_DOWN, this.Key_Down, this)
@@ -43,7 +45,13 @@ export class Player extends Component {
 
 
     Start_collider(event) {
+        this.Move = false;//碰撞触发后，关闭移动开关
         console.log("碰撞触发了", event);
+        if (event.otherCollider.node.name == "Win") {
+            console.log("胜利");
+        } else {
+            console.log("失败");
+        }
 
     }
 
@@ -71,7 +79,16 @@ export class Player extends Component {
     }
 
     update(deltaTime: number) {
+        if (!this.Move) return;//如果移动开关为false，则不执行后续代码
+
         const P_Pos = this.node.getPosition();
+
+        // if (P_Pos.z <= -240) {
+        //     this.Move = false;//如果赛车位置小于-249，则关闭移动开关
+        //     console.log("赛车到达终点");
+        //     return;
+        // }
+
         const C_POS = this.C_Node.getPosition();//获取相机节点的位置
         const Speed = deltaTime * this.Player_Speed;
         if (this.Player_Move.a && !this.Player_Move.d) {
