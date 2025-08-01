@@ -1,4 +1,4 @@
-import { _decorator, Collider, Component, input, Input, Node } from 'cc';
+import { _decorator, Collider, Component, input, Input, Label, Node } from 'cc';
 const { ccclass, property } = _decorator;
 
 @ccclass('Player')
@@ -20,6 +20,10 @@ export class Player extends Component {
     //提示框父节点 
     @property(Node)
     Tigs_Node: Node = null
+
+    //提示框文本节点 
+    @property(Label)
+    Tigs_Label: Label = null
 
 
     @property//可以在编辑器显示，编辑
@@ -51,11 +55,12 @@ export class Player extends Component {
     Start_collider(event) {
         this.Move = false;//碰撞触发后，关闭移动开关
         this.Tigs_Node.active = true;//显示提示框
-        console.log("碰撞触发了", event);
         if (event.otherCollider.node.name == "Win") {
-            console.log("胜利");
+            this.Tigs_Label.string = "胜利";
+
         } else {
-            console.log("失败");
+            this.Tigs_Label.string = "失败";
+
         }
 
     }
