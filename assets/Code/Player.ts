@@ -17,6 +17,10 @@ export class Player extends Component {
     Player_Node: Collider = null
 
 
+    //提示框父节点 
+    @property(Node)
+    Tigs_Node: Node = null
+
 
     @property//可以在编辑器显示，编辑
     Player_Speed: number = 30; // 汽车的速度
@@ -46,6 +50,7 @@ export class Player extends Component {
 
     Start_collider(event) {
         this.Move = false;//碰撞触发后，关闭移动开关
+        this.Tigs_Node.active = true;//显示提示框
         console.log("碰撞触发了", event);
         if (event.otherCollider.node.name == "Win") {
             console.log("胜利");
