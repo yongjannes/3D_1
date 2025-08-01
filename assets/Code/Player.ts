@@ -8,6 +8,12 @@ export class Player extends Component {
     // 再修改该节点的位置:节点.setPosition(pos.x, pos.y, pos.z - 1);
     //this.node节点本身
 
+    //脚本绑定组件： @property(类型) 对象名：类型=null
+    @property(Node)
+    C_Node: Node = null
+
+
+
     @property//可以在编辑器显示，编辑
     Player_Speed: number = 30; // 汽车的速度
     Player_Move = { a: false, d: false };//控制移动
@@ -46,14 +52,18 @@ export class Player extends Component {
     }
 
     update(deltaTime: number) {
-        const pos = this.node.getPosition();
+        const P_Pos = this.node.getPosition();
+        const C_POS = this.C_Node.getPosition();//获取相机节点的位置
+        const Speed = deltaTime * this.Player_Speed;
         if (this.Player_Move.a && !this.Player_Move.d) {
-            pos.x -= deltaTime * this.Player_Speed;
+            P_Pos.x -= Speed;
         } else if (this.Player_Move.d && !this.Player_Move.a) {
-            pos.x += deltaTime * this.Player_Speed;
+            P_Pos.x += Speed;
         }
-        const z = pos.z - deltaTime * this.Player_Speed;
-        this.node.setPosition(pos.x, pos.y, z);
+        const z = P_Pos.z - Speed;
+        this.node.setPosition(P_Pos.x, P_Pos.y, z);
+        this.C_Node.setPosition(C_POS.x, C_POS.y, C_POS.z - Speed);
+
 
     }
 }
