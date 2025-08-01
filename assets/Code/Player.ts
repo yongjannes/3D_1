@@ -60,8 +60,17 @@ export class Player extends Component {
         } else if (this.Player_Move.d && !this.Player_Move.a) {
             P_Pos.x += Speed;
         }
-        const z = P_Pos.z - Speed;
-        this.node.setPosition(P_Pos.x, P_Pos.y, z);
+
+        // if (P_Pos.x >= 3) {
+        //     P_Pos.x = 3;
+        // } else if (P_Pos.x <= -3) {
+        //     P_Pos.x = - 3;
+        // }
+
+        P_Pos.x = Math.max(Math.min(P_Pos.x, 3), -3);//限制x轴的范围
+
+
+        this.node.setPosition(P_Pos.x, P_Pos.y, P_Pos.z - Speed);
         this.C_Node.setPosition(C_POS.x, C_POS.y, C_POS.z - Speed);
 
 
