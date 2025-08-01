@@ -1,4 +1,4 @@
-import { _decorator, Component, input, Input, Node } from 'cc';
+import { _decorator, Collider, Component, input, Input, Node } from 'cc';
 const { ccclass, property } = _decorator;
 
 @ccclass('Player')
@@ -12,16 +12,24 @@ export class Player extends Component {
     @property(Node)
     C_Node: Node = null
 
+    //赛车自身节点
+    @property(Collider)
+    Player_Node: Collider = null
+
 
 
     @property//可以在编辑器显示，编辑
     Player_Speed: number = 30; // 汽车的速度
     Player_Move = { a: false, d: false };//控制移动
+    // Player_Collider: Collider = null;//赛车自身节点碰撞组件
 
 
     protected onLoad(): void {
         input.on(Input.EventType.KEY_DOWN, this.Key_Down, this)
         input.on(Input.EventType.KEY_UP, this.Key_Up, this)
+
+        // this.Player_Collider = this.Player_Node.getComponent(Collider);
+        this.Player_Node.on('onTriggerEnter', this.Start_collider, this);
 
     }
 
@@ -29,7 +37,18 @@ export class Player extends Component {
         input.off(Input.EventType.KEY_DOWN, this.Key_Down, this)
         input.off(Input.EventType.KEY_UP, this.Key_Up, this)
 
+        this.Player_Node.off('onTriggerEnter', this.Start_collider, this);
+
     }
+
+
+    Start_collider(event) {
+        console.log("碰撞触发了", event);
+
+    }
+
+
+
 
     Key_Down(key) {
         if (key.keyCode == 65) {
