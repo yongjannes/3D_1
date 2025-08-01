@@ -34,7 +34,9 @@
     ],
     "_active": true,
     "_components": [],
-    "_prefab": null,
+    "_prefab": {
+      "__id__": 35
+    },
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -64,7 +66,7 @@
     },
     "autoReleaseAssets": false,
     "_globals": {
-      "__id__": 33
+      "__id__": 36
     },
     "_id": "0b40f40d-b828-4892-9324-71cba392eba9"
   },
@@ -626,6 +628,9 @@
       },
       {
         "__id__": 30
+      },
+      {
+        "__id__": 33
       }
     ],
     "_active": true,
@@ -635,7 +640,7 @@
       "__type__": "cc.Vec3",
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": -1.633
     },
     "_lrot": {
       "__type__": "cc.Quat",
@@ -717,7 +722,7 @@
     "__prefab": null,
     "_materials": [
       {
-        "__uuid__": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+        "__uuid__": "a57443b4-ade5-4dff-aa64-868cd960c428",
         "__expectedType__": "cc.Material"
       }
     ],
@@ -817,7 +822,7 @@
     "__prefab": null,
     "_materials": [
       {
-        "__uuid__": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+        "__uuid__": "c1dfb9ac-0fed-4286-ad81-2dc3c397a00e",
         "__expectedType__": "cc.Material"
       }
     ],
@@ -917,7 +922,7 @@
     "__prefab": null,
     "_materials": [
       {
-        "__uuid__": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+        "__uuid__": "c1dfb9ac-0fed-4286-ad81-2dc3c397a00e",
         "__expectedType__": "cc.Material"
       }
     ],
@@ -1017,7 +1022,7 @@
     "__prefab": null,
     "_materials": [
       {
-        "__uuid__": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+        "__uuid__": "c1dfb9ac-0fed-4286-ad81-2dc3c397a00e",
         "__expectedType__": "cc.Material"
       }
     ],
@@ -1117,7 +1122,7 @@
     "__prefab": null,
     "_materials": [
       {
-        "__uuid__": "620b6bf3-0369-4560-837f-2a2c00b73c26",
+        "__uuid__": "c1dfb9ac-0fed-4286-ad81-2dc3c397a00e",
         "__expectedType__": "cc.Material"
       }
     ],
@@ -1161,30 +1166,95 @@
     "_bakeToReflectionProbe": true
   },
   {
+    "__type__": "cc.Node",
+    "_name": "Player",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 17
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [
+      {
+        "__id__": 34
+      }
+    ],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1073741824,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "019gg1cH9IbZ7Q9TjRbmIC"
+  },
+  {
+    "__type__": "fec875nBxBL7KYXMRoEkrrw",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 33
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "_id": "ea7/QJn05La46xK5UYvI0V"
+  },
+  {
+    "__type__": "cc.PrefabInfo",
+    "root": null,
+    "asset": null,
+    "fileId": "0b40f40d-b828-4892-9324-71cba392eba9",
+    "instance": null,
+    "targetOverrides": null
+  },
+  {
     "__type__": "cc.SceneGlobals",
     "ambient": {
-      "__id__": 34
-    },
-    "shadows": {
-      "__id__": 35
-    },
-    "_skybox": {
-      "__id__": 36
-    },
-    "fog": {
       "__id__": 37
     },
-    "octree": {
+    "shadows": {
       "__id__": 38
     },
-    "skin": {
+    "_skybox": {
       "__id__": 39
     },
-    "lightProbeInfo": {
+    "fog": {
       "__id__": 40
     },
-    "postSettings": {
+    "octree": {
       "__id__": 41
+    },
+    "skin": {
+      "__id__": 42
+    },
+    "lightProbeInfo": {
+      "__id__": 43
+    },
+    "postSettings": {
+      "__id__": 44
     },
     "bakedWithStationaryMainLight": false,
     "bakedWithHighpLightmap": false
