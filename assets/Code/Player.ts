@@ -1,4 +1,4 @@
-import { _decorator, Component, Node } from 'cc';
+import { _decorator, Component, input, Input, Node } from 'cc';
 const { ccclass, property } = _decorator;
 
 @ccclass('Player')
@@ -10,6 +10,36 @@ export class Player extends Component {
 
     @property//可以在编辑器显示，编辑
     Player_Speed: number = 30; // 汽车的速度
+    Player_Move = { a: false, d: false };//控制移动
+
+
+    protected onLoad(): void {
+        input.on(Input.EventType.KEY_DOWN, this.Key_Down, this)
+        input.on(Input.EventType.KEY_UP, this.Key_Up, this)
+
+    }
+
+    protected onDestroy(): void {
+        input.off(Input.EventType.KEY_DOWN, this.Key_Down, this)
+        input.off(Input.EventType.KEY_UP, this.Key_Up, this)
+
+    }
+
+    Key_Down(key) {
+        if (key.keyCode == 65) {
+            this.Player_Move.a = true
+        } else if (key.keyCode == 68) {
+            this.Player_Move.d = true
+        }
+    }
+
+    Key_Up(key) {
+        if (key.keyCode == 65) {
+            this.Player_Move.a = false
+        } else if (key.keyCode == 68) {
+            this.Player_Move.d = false
+        }
+    }
 
     start() {
 
@@ -17,6 +47,11 @@ export class Player extends Component {
 
     update(deltaTime: number) {
         const pos = this.node.getPosition();
+        if (this.Player_Move.a && !this.Player_Move.d) {
+            pos.x -= deltaTime * this.Player_Speed;
+        } else if (this.Player_Move.d && !this.Player_Move.a) {
+            pos.x += deltaTime * this.Player_Speed;
+        }
         const z = pos.z - deltaTime * this.Player_Speed;
         this.node.setPosition(pos.x, pos.y, z);
 
